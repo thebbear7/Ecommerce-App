@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: back-deployment
+  namespace: ecomm-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: back-deployment
+  template:
+    metadata:
+      labels:
+        app: back-deployment
+    spec:
+      containers:
+      - name: back-deployment
+        image: mahbeer/auth-back
+        ports:
+        - containerPort: 5000
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: back-service
+  namespace: ecomm-app
+spec:
+  selector:
+    app: back-deployment
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
